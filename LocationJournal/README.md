@@ -1,4 +1,4 @@
-# Location Journal
+﻿# Location Journal
 
 ## About the App
 
@@ -54,4 +54,4 @@ The app uses camera permission to take journal photos and foreground location pe
 
 ## Project
 
-This project was created for CMPS460 Module 10: Mobile Device Features — Camera, GPS, and Permissions.
+This project was created for CMPS460 Module 11: Mobile Device Features â€” Camera, GPS, and Permissions.
