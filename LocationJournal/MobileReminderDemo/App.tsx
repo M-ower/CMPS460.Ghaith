@@ -69,8 +69,13 @@ export default function App() {
         },
       });
 
+      const timeText =
+        seconds < 60
+          ? `${seconds} seconds`
+          : `${seconds / 60} minutes`;
+
       setFeedback(
-        `Your reminder was scheduled successfully! You will receive it in ${seconds} seconds.`,
+        `Your reminder was scheduled successfully! You will receive it in ${timeText}.`,
       );
       setFeedbackType('success');
     } catch (error) {
@@ -153,6 +158,32 @@ export default function App() {
             </Text>
           </TouchableOpacity>
 
+          <TouchableOpacity
+            style={[
+              styles.primaryButton,
+              loading && styles.disabledButton,
+            ]}
+            onPress={() => scheduleReminder(25 * 60)}
+            disabled={loading}
+          >
+            <Text style={styles.buttonText}>
+              Remind Me in 25 Minutes
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[
+              styles.secondaryButton,
+              loading && styles.disabledButton,
+            ]}
+            onPress={() => scheduleReminder(35 * 60)}
+            disabled={loading}
+          >
+            <Text style={styles.secondaryButtonText}>
+              Remind Me in 35 Minutes
+            </Text>
+          </TouchableOpacity>
+
           {loading && (
             <View style={styles.loadingContainer}>
               <ActivityIndicator color="#2563EB" />
@@ -191,7 +222,7 @@ export default function App() {
           </Text>
 
           <Text style={styles.infoText}>
-            2. Choose either 5 or 30 seconds.
+            2. Choose one of the four reminder times.
           </Text>
 
           <Text style={styles.infoText}>
@@ -312,7 +343,7 @@ const styles = StyleSheet.create({
     gap: 9,
   },
   loadingText: {
-    color: '#64748B',
+    color: '#2563EB',
     fontSize: 13,
   },
   feedbackBox: {
