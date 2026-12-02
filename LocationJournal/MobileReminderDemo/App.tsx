@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
-  Platform,
   StyleSheet,
   Text,
   TextInput,
@@ -28,7 +27,9 @@ export default function App() {
   const [feedback, setFeedback] = useState(
     'Enter a reminder and choose when you want to be notified.',
   );
-  const [feedbackType, setFeedbackType] = useState<'info' | 'success' | 'error'>('info');
+  const [feedbackType, setFeedbackType] = useState<
+    'info' | 'success' | 'error'
+  >('info');
   const [loading, setLoading] = useState(false);
 
   const scheduleReminder = async (seconds: number) => {
@@ -44,15 +45,6 @@ export default function App() {
     setFeedback('');
 
     try {
-      // Set up the Android notification channel.
-      if (Platform.OS === 'android') {
-        await Notifications.setNotificationChannelAsync('reminders', {
-          name: 'Reminders',
-          importance: Notifications.AndroidImportance.DEFAULT,
-          sound: 'default',
-        });
-      }
-
       // Ask the user for notification permission.
       const permission = await Notifications.requestPermissionsAsync();
 
@@ -74,7 +66,6 @@ export default function App() {
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
           seconds,
-          channelId: Platform.OS === 'android' ? 'reminders' : undefined,
         },
       });
 
@@ -112,7 +103,9 @@ export default function App() {
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>Create a Reminder</Text>
 
-          <Text style={styles.label}>What do you want to remember?</Text>
+          <Text style={styles.label}>
+            What do you want to remember?
+          </Text>
 
           <TextInput
             style={styles.input}
@@ -130,18 +123,28 @@ export default function App() {
             {message.length}/200 characters
           </Text>
 
-          <Text style={styles.label}>Choose when to remind you</Text>
+          <Text style={styles.label}>
+            Choose when to remind you
+          </Text>
 
           <TouchableOpacity
-            style={[styles.primaryButton, loading && styles.disabledButton]}
+            style={[
+              styles.primaryButton,
+              loading && styles.disabledButton,
+            ]}
             onPress={() => scheduleReminder(5)}
             disabled={loading}
           >
-            <Text style={styles.buttonText}>Remind Me in 5 Seconds</Text>
+            <Text style={styles.buttonText}>
+              Remind Me in 5 Seconds
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.secondaryButton, loading && styles.disabledButton]}
+            style={[
+              styles.secondaryButton,
+              loading && styles.disabledButton,
+            ]}
             onPress={() => scheduleReminder(30)}
             disabled={loading}
           >
@@ -182,15 +185,19 @@ export default function App() {
 
         <View style={styles.infoCard}>
           <Text style={styles.infoTitle}>How It Works</Text>
+
           <Text style={styles.infoText}>
             1. Enter a message for your reminder.
           </Text>
+
           <Text style={styles.infoText}>
             2. Choose either 5 or 30 seconds.
           </Text>
+
           <Text style={styles.infoText}>
             3. Allow notification permission when requested.
           </Text>
+
           <Text style={styles.infoText}>
             4. Your device will show the notification when it is time.
           </Text>
